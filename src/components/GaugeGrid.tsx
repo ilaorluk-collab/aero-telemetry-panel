@@ -11,7 +11,7 @@ import { Variometer } from "./Variometer";
 export function GaugeGrid({ shown, old }: { shown: Flight; old: boolean }) {
   return (
     <div className={old ? "gauges old" : "gauges"}>
-      <Airspeed ias={shown.ias} />
+      <Airspeed ias={shown.tas} />
       <Attitude bank={shown.bank} pitch={shown.pitch} />
       <Altimeter alt={shown.alt} />
       <Rpm rpm={shown.rpm} />

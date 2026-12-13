@@ -20,6 +20,7 @@ export type Flight = {
   gear: number;
   flaps: number;
   throttle: number;
+  afterburner: boolean;
   aos: number;
   aoa: number;
   tas: number;
@@ -47,7 +48,7 @@ export function fresh(): Flight {
   return {
     ias: 0, alt: 0, bank: 0, pitch: 0, heading: 0, turn: 0,
     rpm: 0, map: 0, vy: 0, ny: 1, fuelPct: 0, fuelKg: 0,
-    oil: 0, water: 0, gear: 0, flaps: 0, throttle: 0,
+    oil: 0, water: 0, gear: 0, flaps: 0, throttle: 0, afterburner: false,
     aos: 0, aoa: 0, tas: 0, ail: 0, elev: 0, incline: 0,
     clockH: 0, clockM: 0, clockS: 0, type: "", valid: false, horizonOk: true
   };
@@ -112,6 +113,13 @@ export function planeName(type: string) {
     yak_52: "ЯК-52"
   };
   return known[type] || String(type).replaceAll("_", " ").toUpperCase();
+}
+
+export function throttleFrom(indVal: number) {
+  if (!Number.isFinite(indVal)) return { pct: 0, afterburner: false };
+  if (Math.abs(indVal) <= 1) return { pct: clamp(indVal * 100, 0, 100), afterburner: false };
+  if (Math.abs(indVal) <= 2) return { pct: clamp(indVal * 100, 0, 100), afterburner: indVal > 1.001 };
+  return { pct: clamp(indVal, 0, 100), afterburner: indVal > 100.5 };
 }
 
 export function percentFrom(stateVal: number, indVal: number) {
@@ -185,7 +193,9 @@ export function ingest(target: Flight, ind: Bag, st: Bag) {
   }
   target.gear = percentFrom(pick(state, ["gear, %"]), num(indicators.gears, NaN));
   target.flaps = percentFrom(pick(state, ["flaps, %"]), num(indicators.flaps, NaN));
-  target.throttle = percentFrom(NaN, num(indicators.throttle, NaN));
+  const thr = throttleFrom(num(indicators.throttle, NaN));
+  target.throttle = thr.pct;
+  target.afterburner = thr.afterburner;
   const planeType = typeof indicators.type === "string" ? indicators.type : "";
   const aviaRoll = num(indicators.aviahorizon_roll, NaN);
   const rawBank = num(indicators.bank, NaN);
@@ -243,6 +253,7 @@ export function demoStep(target: Flight, demoT: number, dt: number) {
   target.oil = 96 + Math.sin(t * 0.05) * 10;
   target.water = 104 + Math.sin(t * 0.04) * 12;
   target.throttle = 68 + Math.sin(t * 0.18) * 18;
+  target.afterburner = false;
   target.ail = clamp(target.bank / 40, -1, 1);
   target.elev = clamp(-target.pitch / 20, -1, 1);
   if (c < 16) {

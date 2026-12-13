@@ -13,7 +13,7 @@ export type DialSpec = {
   label: (v: number) => string;
 };
 
-export const DIALS: Record<"asi" | "rpm" | "map" | "vario", DialSpec> = {
+export const DIALS: Record<"asi" | "rpm" | "map" | "vario" | "fuel" | "water" | "oil", DialSpec> = {
   asi: {
     id: "asi",
     min: 0,
@@ -64,5 +64,41 @@ export const DIALS: Record<"asi" | "rpm" | "map" | "vario", DialSpec> = {
     unit: "м/с",
     font: 11,
     label: (v) => (v > 0 ? `+${v}` : String(v))
+  },
+  fuel: {
+    id: "fuel",
+    min: 0,
+    max: 100,
+    start: -120,
+    end: 120,
+    minor: 25,
+    major: 50,
+    red: [0, 20],
+    font: 22,
+    label: (v) => String(v)
+  },
+  water: {
+    id: "water",
+    min: 0,
+    max: 150,
+    start: -120,
+    end: 120,
+    minor: 25,
+    major: 50,
+    red: [115, 150],
+    font: 20,
+    label: (v) => String(v)
+  },
+  oil: {
+    id: "oil",
+    min: 0,
+    max: 150,
+    start: -120,
+    end: 120,
+    minor: 25,
+    major: 50,
+    red: [115, 150],
+    font: 20,
+    label: (v) => String(v)
   }
 };

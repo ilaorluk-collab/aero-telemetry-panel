@@ -29,7 +29,7 @@ export default function App() {
       <div className="panel">
         <aside className="side-left">
           <Lamps shown={shown} armed={armed} />
-          <Controls throttle={shown.throttle} ail={shown.ail} elev={shown.elev} />
+          <Controls throttle={shown.throttle} afterburner={shown.afterburner} ail={shown.ail} elev={shown.elev} />
         </aside>
         <GaugeGrid shown={shown} old={old} />
         <aside className="side-right">

@@ -5,7 +5,7 @@ import { mod } from "../lib/geom";
 export function Tape({ shown, fuelLabel }: { shown: Flight; fuelLabel: string }) {
   const hdg = Math.round(mod(shown.heading, 360));
   const cells = [
-    ["СКОРОСТЬ", `${Math.round(shown.ias)} км/ч`],
+    ["СКОРОСТЬ", `${Math.round(shown.tas)} км/ч`],
     ["ВЫСОТА", `${Math.round(shown.alt)} м`],
     ["КУРС", `${String(hdg).padStart(3, "0")}°`],
     ["ВЕРТИК", `${shown.vy >= 0 ? "+" : ""}${shown.vy.toFixed(1)}`],

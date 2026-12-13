@@ -233,6 +233,9 @@
     background: linear-gradient(#d7e7a4, #8fb45a);
     border-radius: 3px 3px 0 0;
   }
+  .thr.afterburner .thr-fill {
+    background: linear-gradient(#ffb0a0, #e23b2e 55%, #8d140e);
+  }
   .thr span, .stickbox span, .bar-name, .radio .cap {
     position: absolute;
     left: 0; right: 0; bottom: 2px;
@@ -274,6 +277,7 @@
     min-width: 0;
     min-height: 0;
     height: 100%;
+    container-type: size;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -287,23 +291,28 @@
   #g-compass { grid-column: 2 / span 2; grid-row: 2; }
   #g-vario { grid-column: 4 / span 2; grid-row: 2; }
   #g-map { grid-column: 6 / span 2; grid-row: 2; }
+  #g-asi, #g-agi, #g-alt, #g-rpm, #g-turn { justify-content: flex-end; }
+  #g-compass, #g-vario, #g-map { justify-content: flex-start; }
   .gauges.old #g-agi { display: none; }
   .gauges.old #g-turn { display: flex; grid-column: 3 / span 2; grid-row: 1; }
   .bezel {
-    flex: 0 1 auto;
+    flex: none;
     min-height: 0;
     min-width: 0;
-    height: calc(100% - 16px);
     max-width: 100%;
     aspect-ratio: 1;
     position: relative;
     filter: drop-shadow(0 7px 7px rgba(0,0,0,.38));
   }
+  .gauge .bezel {
+    width: min(100cqw, calc(100cqh - 18px));
+    height: auto;
+  }
   .bezel svg { width: 100%; height: 100%; display: block; }
   .glass { display: none; }
   .gname {
     flex: none;
-    margin-top: 2px;
+    margin-top: 1px;
     font-size: 10px;
     font-weight: 800;
     letter-spacing: .14em;
@@ -311,59 +320,28 @@
     text-shadow: 0 1px 0 rgba(255,255,255,.28);
   }
   .side-right { min-height: 0; }
-  .bars {
+  .engine {
     flex: 1;
-    min-height: 80px;
-    display: flex;
-    gap: 6px;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 2px;
   }
-  .bar {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3px;
+  .engine .gauge { height: 100%; justify-content: flex-start; }
+  .engine .bezel {
+    width: min(100cqw, calc(100cqh - 26px));
+    height: auto;
+    max-width: 100%;
+    max-height: none;
+    aspect-ratio: 1;
   }
-  .bar-scale {
-    position: relative;
-    flex: 1;
-    width: 100%;
-    border-radius: 7px;
-    background:
-      repeating-linear-gradient(to top, transparent 0 9px, rgba(255,255,255,.2) 9px 10px),
-      #12171a;
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,.16), inset 0 8px 14px rgba(0,0,0,.45);
-    overflow: hidden;
-  }
-  .bar-fill {
-    position: absolute;
-    left: 5px;
-    right: 5px;
-    bottom: 0;
-    height: 0%;
-    border-radius: 3px 3px 0 0;
-    background: linear-gradient(#e7f2c4, #b7c98a 70%, #7f9a55);
-  }
-  .bar.hot .bar-fill { background: linear-gradient(#ffd0a8, #e07040 60%, #b03020); }
-  .bar-red {
-    position: absolute;
-    left: 0; right: 0;
-    background: rgba(216, 59, 46, .35);
-    pointer-events: none;
-  }
-  .bar-name, .bar-val {
-    position: static;
-    color: var(--ink);
-    text-shadow: 0 1px 0 rgba(255,255,255,.25);
-    letter-spacing: .04em;
-  }
-  .bar-name { font-size: 8px; font-weight: 800; }
-  .bar-val {
+  .engine .gname { letter-spacing: .08em; font-size: 8px; margin-top: 0; }
+  .engine-val {
     font-family: "SF Mono", ui-monospace, Menlo, monospace;
     font-size: 10px;
     font-weight: 700;
-    min-height: 12px;
+    line-height: 1;
+    color: var(--ink);
   }
   .clock-wrap {
     height: 108px;

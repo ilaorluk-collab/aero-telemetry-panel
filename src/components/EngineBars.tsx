@@ -1,49 +1,29 @@
-import type { CSSProperties } from "react";
+import type { ReactNode } from "react";
+import { Dial } from "./Dial";
+import { DIALS } from "../lib/dials";
 import type { Flight } from "../lib/telemetry";
-import { clamp } from "../lib/geom";
 
-function Bar({ name, value, label, hot, red }: {
+function EngineGauge({ name, value, spec, children }: {
   name: string;
   value: number;
-  label: string;
-  hot?: boolean;
-  red: CSSProperties;
+  spec: (typeof DIALS)["fuel"];
+  children: ReactNode;
 }) {
   return (
-    <div className={hot ? "bar hot" : "bar"}>
-      <div className="bar-scale">
-        <div className="bar-red" style={red} />
-        <div className="bar-fill" style={{ height: `${value}%` }} />
-      </div>
-      <div className="bar-name">{name}</div>
-      <div className="bar-val">{label}</div>
+    <div className="gauge">
+      <Dial spec={spec} value={value} />
+      <div className="gname">{name}</div>
+      <div className="engine-val">{children}</div>
     </div>
   );
 }
 
 export function EngineBars({ shown, fuelLabel }: { shown: Flight; fuelLabel: string }) {
   return (
-    <div className="bars">
-      <Bar
-        name="ТОПЛИВО"
-        value={clamp(shown.fuelPct, 0, 100)}
-        label={fuelLabel}
-        red={{ bottom: 0, height: "18%" }}
-      />
-      <Bar
-        name="ВОДА"
-        value={clamp(shown.water / 140, 0, 1) * 100}
-        label={`${Math.round(shown.water)}°`}
-        hot={shown.water >= 105}
-        red={{ top: 0, height: "22%" }}
-      />
-      <Bar
-        name="МАСЛО"
-        value={clamp(shown.oil / 140, 0, 1) * 100}
-        label={`${Math.round(shown.oil)}°`}
-        hot={shown.oil >= 105}
-        red={{ top: 0, height: "22%" }}
-      />
+    <div className="engine">
+      <EngineGauge name="ТОПЛИВО" value={shown.fuelPct} spec={DIALS.fuel}>{fuelLabel}</EngineGauge>
+      <EngineGauge name="ВОДА" value={shown.water} spec={DIALS.water}>{Math.round(shown.water)}°</EngineGauge>
+      <EngineGauge name="МАСЛО" value={shown.oil} spec={DIALS.oil}>{Math.round(shown.oil)}°</EngineGauge>
     </div>
   );
 }

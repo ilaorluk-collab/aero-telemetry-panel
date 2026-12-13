@@ -127,6 +127,7 @@ export function useFlight() {
         shown.clockM = target.clockM;
         shown.clockS = target.clockS;
         shown.fuelKg = target.fuelKg;
+        shown.afterburner = target.afterburner;
       }
       publish();
     };

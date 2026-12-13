@@ -1,9 +1,14 @@
 import { clamp } from "../lib/geom";
 
-export function Controls({ throttle, ail, elev }: { throttle: number; ail: number; elev: number }) {
+export function Controls({ throttle, afterburner, ail, elev }: {
+  throttle: number;
+  afterburner: boolean;
+  ail: number;
+  elev: number;
+}) {
   return (
     <div className="controls">
-      <div className="thr">
+      <div className={afterburner ? "thr afterburner" : "thr"}>
         <div className="thr-fill" style={{ height: `${clamp(throttle, 0, 100)}%` }} />
         <span>ГАЗ</span>
       </div>

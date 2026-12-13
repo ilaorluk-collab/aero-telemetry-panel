@@ -2,7 +2,7 @@ import { Bezel } from "./Bezel";
 import type { DialSpec } from "../lib/dials";
 import { arcPath, pt, valToDeg } from "../lib/geom";
 
-export function Dial({ spec, value }: { spec: DialSpec; value: number }) {
+export function Dial({ spec, value, readout }: { spec: DialSpec; value: number; readout?: string }) {
   const steps = Math.round((spec.max - spec.min) / spec.minor);
   const ticks = [];
   for (let i = 0; i <= steps; i++) {
@@ -81,6 +81,23 @@ export function Dial({ spec, value }: { spec: DialSpec; value: number }) {
         <polygon points="97.2,100 100,112 102.8,100 100,128" fill="#d5dcc8" />
       </g>
       <circle cx="100" cy="100" r="6.5" fill="#1b1e20" stroke="#d7e0c8" strokeWidth="1.5" />
+      {readout != null && (
+        <>
+          <rect x="62" y="146" width="76" height="16" rx="2" fill="#070908" stroke="#334038" />
+          <text
+            x="100"
+            y="154"
+            textAnchor="middle"
+            dominantBaseline="middle"
+            fill="#d7f0b0"
+            fontSize="13"
+            fontFamily="ui-monospace, Menlo, monospace"
+            fontWeight="700"
+          >
+            {readout}
+          </text>
+        </>
+      )}
     </Bezel>
   );
 }
